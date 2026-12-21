@@ -1,0 +1,23 @@
+# secrets and connection strings - never commit
+.env
+*.env
+*.pgpass
+pgpass.conf
+*credentials*
+*connection*.txt
+
+# Power BI local caches
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.pbix.bak
+
+# large media - the walkthrough video is linked, not committed
+*.mp4
+*.mov
+*.mkv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
