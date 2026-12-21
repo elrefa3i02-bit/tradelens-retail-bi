@@ -1,0 +1,15 @@
+scope,kpi,value
+overall,baskets,2862.0
+overall,units_sold,10308.0
+overall,net_sales,3499301.95
+overall,gross_margin_pct,34.64
+overall,return_rate_pct,6.36
+overall,avg_basket_value,1222.68
+overall,return_margin_lost,121830.64
+2025-06,baskets,228.0
+2025-06,units_sold,816.0
+2025-06,net_sales,280386.54
+2025-06,gross_margin_pct,33.3
+2025-06,return_rate_pct,8.95
+2025-06,avg_basket_value,1229.77
+2025-06,return_margin_lost,14256.54
