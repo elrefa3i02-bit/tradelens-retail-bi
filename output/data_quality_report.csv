@@ -1,0 +1,13 @@
+run_at,check_id,check_name,expected,actual,status,detail
+2026-12-08 19:03:59,Q01,fact row count equals staging.sales_lines,4528.0,4528.0,PASS,grain: one row per sale line
+2026-12-08 19:03:59,Q02,sale_line_id unique in fact,0.0,0.0,PASS,declared grain key
+2026-12-08 19:03:59,Q03,no missing values in key and measure columns,0.0,0.0,PASS,"sale_line_id, transaction_id, date_key, store_id, product_id, quantity, unit_price"
+2026-12-08 19:03:59,Q04,orphan keys fact -> dim_date / dim_store / dim_product,0.0,0.0,PASS,every fact key must exist in its dimension
+2026-12-08 19:03:59,Q05,allowed values: category and store_format,0.0,0.0,PASS,categories: Beauty/Electronics/Fashion/Grocery/Home/Sports
+2026-12-08 19:03:59,Q06,returned_qty between 0 and quantity sold,0.0,0.0,PASS,a line cannot return more units than it sold
+2026-12-08 19:03:59,Q07,discount_pct between 0 and promotion cap 0.30,0.0,0.0,PASS,promotion policy cap
+2026-12-08 19:03:59,Q08,net_sales_amount not negative on any line,0.0,0.0,PASS,returns cannot exceed the sale
+2026-12-08 19:03:59,Q09,each basket (transaction_id) has one store and one date,0.0,0.0,PASS,needed for average basket value
+2026-12-08 19:03:59,Q10,all 12 months of 2025 have sales,12.0,12.0,PASS,missing: none
+2026-12-08 19:03:59,Q11,KPI recalculation: net sales pandas vs SQL (abs diff <= 0.01),3499301.95,3499301.95,PASS,diff=0.000000
+2026-12-08 19:03:59,Q12,KPI recalculation: gross margin % pandas vs SQL (abs diff <= 0.01 pp),34.64,34.64,PASS,diff=0.000000
