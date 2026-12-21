@@ -1,0 +1,690 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\",\"DaxQueryView_Desktop\"]"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseServer",
+        "kind": "m",
+        "lineageTag": "5bee6993-8715-5e29-8cd7-556eba6bcaa9",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"localhost:5432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "DatabaseName",
+        "kind": "m",
+        "lineageTag": "a57f610d-d5ed-5d44-b439-111d98effc10",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"tradelens_retail\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "FactSales",
+        "lineageTag": "1dee2854-dab8-590f-957b-500a25a3aba8",
+        "columns": [
+          {
+            "name": "sale_line_id",
+            "dataType": "string",
+            "lineageTag": "4eae5e8b-3cb8-5085-9939-39a1e3339e45",
+            "sourceColumn": "sale_line_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "transaction_id",
+            "dataType": "string",
+            "lineageTag": "d32fc695-4f14-5abb-80b2-f9222a5fd8a4",
+            "sourceColumn": "transaction_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date_key",
+            "dataType": "dateTime",
+            "lineageTag": "bbd5ef31-b726-553e-9d8c-c2bde3cd5be8",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "lineageTag": "a626b649-89ac-5399-8878-f6572f65cd73",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "lineageTag": "a5962413-3a90-5f16-a8bf-f1993150bb7c",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "lineageTag": "b1bea896-1249-5761-8ba7-be320b13e155",
+            "sourceColumn": "quantity",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "returned_qty",
+            "dataType": "int64",
+            "lineageTag": "f99b5968-1ea3-51d5-84b0-a5939df3956e",
+            "sourceColumn": "returned_qty",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "net_qty",
+            "dataType": "int64",
+            "lineageTag": "018e5423-d93b-579b-b4b5-66f902ab6e6c",
+            "sourceColumn": "net_qty",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "unit_price",
+            "dataType": "decimal",
+            "lineageTag": "a8a77473-e11c-5017-8aaf-57b167262370",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "decimal",
+            "lineageTag": "4755e0dc-4b24-5de4-b7a0-e35e6557df94",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "discount_pct",
+            "dataType": "double",
+            "lineageTag": "2a6f9333-5bb1-5d26-ba32-8f8ef5ce7357",
+            "sourceColumn": "discount_pct",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "is_discounted",
+            "dataType": "int64",
+            "lineageTag": "21d630ad-741e-5e4c-8f4c-aa606f46bb7d",
+            "sourceColumn": "is_discounted",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "is_returned",
+            "dataType": "int64",
+            "lineageTag": "3577f7c9-78e9-5eb2-b000-ccc3d5387c4d",
+            "sourceColumn": "is_returned",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "gross_amount",
+            "dataType": "decimal",
+            "lineageTag": "45dfe31a-a96b-5188-874b-ff8ed04b4f50",
+            "sourceColumn": "gross_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "discount_amount",
+            "dataType": "decimal",
+            "lineageTag": "1aa56297-932b-59b5-b3f6-2f7571f209d4",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "sales_amount",
+            "dataType": "decimal",
+            "lineageTag": "a389e8ff-49a6-5763-aaaa-deac58dceabd",
+            "sourceColumn": "sales_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "return_amount",
+            "dataType": "decimal",
+            "lineageTag": "36385993-be25-5950-84c1-b26d76e39860",
+            "sourceColumn": "return_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "net_sales_amount",
+            "dataType": "decimal",
+            "lineageTag": "b133adcb-1eb1-552b-a59e-55d7d6e0fca2",
+            "sourceColumn": "net_sales_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "cogs_amount",
+            "dataType": "decimal",
+            "lineageTag": "c5214dca-539c-5d28-b94b-1acf26c99f10",
+            "sourceColumn": "cogs_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "gross_margin_amount",
+            "dataType": "decimal",
+            "lineageTag": "bb57de89-f063-5483-83ca-eec118f4f40a",
+            "sourceColumn": "gross_margin_amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "return_margin_lost",
+            "dataType": "decimal",
+            "lineageTag": "91e0a75b-caad-5f7a-9d62-45319ecdaeef",
+            "sourceColumn": "return_margin_lost",
+            "summarizeBy": "none",
+            "formatString": "#,0.00",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(DatabaseServer, DatabaseName, [CreateNavigationProperties=false]),",
+                "    View = Source{[Schema=\"reporting\",Item=\"fact_sales_line\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(View, {{\"sale_line_id\", type text}, {\"transaction_id\", type text}, {\"date_key\", type date}, {\"store_id\", type text}, {\"product_id\", type text}, {\"quantity\", Int64.Type}, {\"returned_qty\", Int64.Type}, {\"net_qty\", Int64.Type}, {\"unit_price\", Currency.Type}, {\"unit_cost\", Currency.Type}, {\"discount_pct\", type number}, {\"is_discounted\", Int64.Type}, {\"is_returned\", Int64.Type}, {\"gross_amount\", Currency.Type}, {\"discount_amount\", Currency.Type}, {\"sales_amount\", Currency.Type}, {\"return_amount\", Currency.Type}, {\"net_sales_amount\", Currency.Type}, {\"cogs_amount\", Currency.Type}, {\"gross_margin_amount\", Currency.Type}, {\"return_margin_lost\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Fact table. Grain: one row per sale line (sale_line_id). Source: reporting.fact_sales_line."
+      },
+      {
+        "name": "DimDate",
+        "lineageTag": "be50a01e-5288-5109-9907-0da9fd05690b",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "dateTime",
+            "lineageTag": "3964dece-68af-557c-9d1d-a9d51ef3e58a",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "isKey": true
+          },
+          {
+            "name": "year_number",
+            "dataType": "int64",
+            "lineageTag": "f926c8b0-36f4-57a2-8a37-2e3c9a088806",
+            "sourceColumn": "year_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter_label",
+            "dataType": "string",
+            "lineageTag": "e736e284-3cd2-5522-9160-475558150005",
+            "sourceColumn": "quarter_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "lineageTag": "07f447b5-3d51-51bd-aa02-81ab3453b459",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "lineageTag": "34d893a2-941a-5fec-bab3-96f0d2dba4c3",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none",
+            "sortByColumn": "month_number"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "lineageTag": "f117d9d2-d7b4-57f3-9dac-88fcabfbcd3c",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none",
+            "sortByColumn": "month_start"
+          },
+          {
+            "name": "month_start",
+            "dataType": "dateTime",
+            "lineageTag": "d50aaa7e-a877-596c-b945-135378bf3e75",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "day_of_week_number",
+            "dataType": "int64",
+            "lineageTag": "b4ae7e9a-ca77-5104-bd55-1f8632ef14a8",
+            "sourceColumn": "day_of_week_number",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "lineageTag": "6ad3f7f5-ece6-5aee-aa34-44f59f8cfcf7",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none",
+            "sortByColumn": "day_of_week_number"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "lineageTag": "b8ae5f4f-4510-5b91-9ad1-0bacd4533a74",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(DatabaseServer, DatabaseName, [CreateNavigationProperties=false]),",
+                "    View = Source{[Schema=\"reporting\",Item=\"dim_date\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(View, {{\"date_key\", type date}, {\"year_number\", Int64.Type}, {\"quarter_label\", type text}, {\"month_number\", Int64.Type}, {\"month_name\", type text}, {\"year_month\", type text}, {\"month_start\", type date}, {\"day_of_week_number\", Int64.Type}, {\"day_name\", type text}, {\"is_weekend\", type logical}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "description": "Marked Date table, one row per day of 2025. Source: reporting.dim_date."
+      },
+      {
+        "name": "DimStore",
+        "lineageTag": "6141b909-0ee0-5431-9b2a-8393df7597dc",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "lineageTag": "1da46bee-9f83-5b4b-ae0a-704860742bd8",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "store_name",
+            "dataType": "string",
+            "lineageTag": "2f255666-8950-5880-82bf-7fac8cb497a5",
+            "sourceColumn": "store_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_label",
+            "dataType": "string",
+            "lineageTag": "9e1db41c-cf6c-5f80-9444-e5133768d3cc",
+            "sourceColumn": "store_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "lineageTag": "a6051dd3-1eb9-549c-8776-a77dff56b919",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "lineageTag": "0d2da0ad-4322-52a1-8953-45b066d7f631",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_format",
+            "dataType": "string",
+            "lineageTag": "a2cbbf78-48b8-5482-b1b8-0dc851f3dc9d",
+            "sourceColumn": "store_format",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "lineageTag": "8d9771b9-5404-5b52-bfbf-c5ec9c8fede1",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "open_date",
+            "dataType": "dateTime",
+            "lineageTag": "18360fea-9653-5ce1-bd98-cb68a9f0687b",
+            "sourceColumn": "open_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimStore",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(DatabaseServer, DatabaseName, [CreateNavigationProperties=false]),",
+                "    View = Source{[Schema=\"reporting\",Item=\"dim_store\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(View, {{\"store_id\", type text}, {\"store_name\", type text}, {\"store_label\", type text}, {\"city\", type text}, {\"region\", type text}, {\"store_format\", type text}, {\"channel\", type text}, {\"open_date\", type date}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "One row per store. Source: reporting.dim_store."
+      },
+      {
+        "name": "DimProduct",
+        "lineageTag": "88d76375-2f93-5418-981b-c954812367b4",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "lineageTag": "17c60b7b-9c6a-5f03-87bf-5c5a903d0564",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "lineageTag": "14df2b98-6181-580e-a329-8e2aaf376ffb",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "lineageTag": "7ab041bc-9e2a-5dd3-abb6-3e275ceb5f11",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "decimal",
+            "lineageTag": "1568dd57-a1d0-5335-a02c-38270e0d2b10",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "list_price",
+            "dataType": "decimal",
+            "lineageTag": "9c4ec0d6-b1cd-5794-b2f5-262740a2405b",
+            "sourceColumn": "list_price",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "price_band",
+            "dataType": "string",
+            "lineageTag": "315789d5-78e3-5fe4-a09f-4e8b50eaba09",
+            "sourceColumn": "price_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "list_margin_pct",
+            "dataType": "double",
+            "lineageTag": "6d24e521-1627-5802-ad0f-41322327e403",
+            "sourceColumn": "list_margin_pct",
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = PostgreSQL.Database(DatabaseServer, DatabaseName, [CreateNavigationProperties=false]),",
+                "    View = Source{[Schema=\"reporting\",Item=\"dim_product\"]}[Data],",
+                "    Typed = Table.TransformColumnTypes(View, {{\"product_id\", type text}, {\"product_name\", type text}, {\"category\", type text}, {\"unit_cost\", Currency.Type}, {\"list_price\", Currency.Type}, {\"price_band\", type text}, {\"list_margin_pct\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "One row per product with standard unit cost. Source: reporting.dim_product."
+      },
+      {
+        "name": "_Measures",
+        "lineageTag": "af5feb36-eb40-5be3-ad46-7def3a237b79",
+        "description": "Measures table: every number on the dashboard comes from one of these explicit measures.",
+        "columns": [
+          {
+            "name": "Measure Group",
+            "dataType": "string",
+            "isHidden": true,
+            "isNameInferred": false,
+            "lineageTag": "a4c34869-f508-5988-9460-d154b52b94c3",
+            "sourceColumn": "[Measure Group]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net Sales",
+            "expression": "SUM ( FactSales[net_sales_amount] )",
+            "formatString": "#,0.00",
+            "description": "KPI-1. Sales after line discounts and after returns, in EGP. Blank when the filter has no sale lines.",
+            "lineageTag": "f8afd789-a26b-5203-8758-79047dcf827f"
+          },
+          {
+            "name": "Gross Margin",
+            "expression": "SUM ( FactSales[gross_margin_amount] )",
+            "formatString": "#,0.00",
+            "description": "Net sales minus cost of the units kept by customers (returned units go back to stock), in EGP.",
+            "lineageTag": "e0205a8c-4cfe-520c-a819-6b56d246cc0f"
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": "DIVIDE ( [Gross Margin], [Net Sales] )",
+            "formatString": "0.00%",
+            "description": "KPI-2. Gross Margin / Net Sales. Safe divide: blank when Net Sales is blank or 0.",
+            "lineageTag": "79d0aa56-72bf-5c8b-a53d-c826b2fcddc8"
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM ( FactSales[quantity] )",
+            "formatString": "#,0",
+            "description": "Units sold before returns.",
+            "lineageTag": "3f777446-de51-5f88-b886-a5a81e33e11b"
+          },
+          {
+            "name": "Units Returned",
+            "expression": "SUM ( FactSales[returned_qty] )",
+            "formatString": "#,0",
+            "description": "Valid returned units, attributed to the sale month.",
+            "lineageTag": "d045e7eb-948e-5ca7-84e3-ee7cd25b6971"
+          },
+          {
+            "name": "Return Rate %",
+            "expression": "DIVIDE ( [Units Returned], [Units Sold] )",
+            "formatString": "0.00%",
+            "description": "KPI-3. Units Returned / Units Sold. Safe divide: blank when no units were sold.",
+            "lineageTag": "5fd614cc-252e-5dd0-85f4-edc068bb1005"
+          },
+          {
+            "name": "Baskets",
+            "expression": "DISTINCTCOUNT ( FactSales[transaction_id] )",
+            "formatString": "#,0",
+            "description": "Number of distinct till transactions (baskets). A fully returned basket still counts.",
+            "lineageTag": "1db84bbc-1dd1-5b89-a89f-df8d23714835"
+          },
+          {
+            "name": "Avg Basket Value",
+            "expression": "DIVIDE ( [Net Sales], [Baskets] )",
+            "formatString": "#,0.00",
+            "description": "KPI-4. Net Sales / Baskets, in EGP. Safe divide: blank when there are no baskets.",
+            "lineageTag": "f9414e66-90d3-57de-92f6-7b106fa4f27f"
+          },
+          {
+            "name": "Margin Lost to Returns",
+            "expression": "SUM ( FactSales[return_margin_lost] )",
+            "formatString": "#,0.00",
+            "description": "KPI-5. Margin given back by returns: refunded value minus the cost of the returned units, in EGP.",
+            "lineageTag": "4e1db13d-5977-5035-a6ed-82a176994b88"
+          },
+          {
+            "name": "Discount Amount",
+            "expression": "SUM ( FactSales[discount_amount] )",
+            "formatString": "#,0.00",
+            "description": "Value of line discounts given, in EGP.",
+            "lineageTag": "2ab824b3-fdec-5820-af28-ab0825d02aff"
+          },
+          {
+            "name": "Net Sales PM",
+            "expression": "CALCULATE ( [Net Sales], DATEADD ( DimDate[date_key], -1, MONTH ) )",
+            "formatString": "#,0.00",
+            "description": "Previous-period comparison: Net Sales of the previous month. Blank for January 2025 (no 2024 data).",
+            "lineageTag": "114bf2ef-5336-5aea-bc66-acea16b9541f"
+          },
+          {
+            "name": "Net Sales MoM %",
+            "expression": "IF ( NOT ISBLANK ( [Net Sales PM] ), DIVIDE ( [Net Sales] - [Net Sales PM], [Net Sales PM] ) )",
+            "formatString": "+0.0%;-0.0%;0.0%",
+            "description": "Month-over-month change of Net Sales. Blank when there is no previous month.",
+            "lineageTag": "f135d4a9-13b2-542a-a15e-e5261ee3b094"
+          },
+          {
+            "name": "Gross Margin % PM",
+            "expression": "CALCULATE ( [Gross Margin %], DATEADD ( DimDate[date_key], -1, MONTH ) )",
+            "formatString": "0.00%",
+            "description": "Gross Margin % of the previous month.",
+            "lineageTag": "0fa42573-ac05-5431-a90f-e24356226931"
+          },
+          {
+            "name": "Gross Margin % Change",
+            "expression": "IF ( NOT ISBLANK ( [Gross Margin % PM] ), [Gross Margin %] - [Gross Margin % PM] )",
+            "formatString": "+0.00%;-0.00%;0.00%",
+            "description": "Change of Gross Margin % versus previous month, in percentage points.",
+            "lineageTag": "5563c443-3f42-5e94-b461-040b0e29ac5b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE ( \"Measure Group\", STRING, { { \"KPI\" } } )"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "98941c58-c1cb-5f13-931a-125fa53a966a",
+        "fromTable": "FactSales",
+        "fromColumn": "date_key",
+        "toTable": "DimDate",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "1c5d847c-7d7b-5412-8adc-4547104b2ae1",
+        "fromTable": "FactSales",
+        "fromColumn": "store_id",
+        "toTable": "DimStore",
+        "toColumn": "store_id"
+      },
+      {
+        "name": "b89eeaa1-8189-5c98-ae28-ef0b0eed7f13",
+        "fromTable": "FactSales",
+        "fromColumn": "product_id",
+        "toTable": "DimProduct",
+        "toColumn": "product_id"
+      }
+    ]
+  }
+}
