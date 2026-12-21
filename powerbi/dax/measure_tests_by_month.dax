@@ -1,0 +1,19 @@
+// measure_tests_by_month.dax
+// Purpose: test every explicit measure for EVERY month (FR7: tested in DAX query view before use).
+// The result is compared with reporting.kpi_monthly in SQL (see recon/powerbi_monthly_measure_tests.csv).
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimDate[year_month],
+    "baskets", [Baskets],
+    "units_sold", [Units Sold],
+    "net_sales", ROUND ( [Net Sales], 2 ),
+    "gross_margin", ROUND ( [Gross Margin], 2 ),
+    "gross_margin_pct", ROUND ( [Gross Margin %] * 100, 2 ),
+    "return_rate_pct", ROUND ( [Return Rate %] * 100, 2 ),
+    "avg_basket_value", ROUND ( [Avg Basket Value], 2 ),
+    "return_margin_lost", ROUND ( [Margin Lost to Returns], 2 ),
+    "net_sales_pm", ROUND ( [Net Sales PM], 2 ),
+    "net_sales_mom_pct", ROUND ( [Net Sales MoM %] * 100, 2 ),
+    "gm_pct_change_pp", ROUND ( [Gross Margin % Change] * 100, 2 )
+)
+ORDER BY DimDate[year_month]

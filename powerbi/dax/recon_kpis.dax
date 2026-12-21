@@ -1,0 +1,32 @@
+// recon_kpis.dax
+// Purpose: DAX query (run in Power BI Desktop > DAX query view, or by powerbi/run_dax_queries.ps1) that returns the
+// reconciliation KPIs for the overall period and the test month 2025-06, with NO slicers or filters applied.
+// Rates are returned as fractions by the measures and multiplied by 100 here to compare in PERCENT units.
+EVALUATE
+VAR Overall =
+    ROW (
+        "scope", "overall",
+        "baskets", [Baskets],
+        "units_sold", [Units Sold],
+        "net_sales", ROUND ( [Net Sales], 2 ),
+        "gross_margin_pct", ROUND ( [Gross Margin %] * 100, 2 ),
+        "return_rate_pct", ROUND ( [Return Rate %] * 100, 2 ),
+        "avg_basket_value", ROUND ( [Avg Basket Value], 2 ),
+        "return_margin_lost", ROUND ( [Margin Lost to Returns], 2 )
+    )
+VAR TestMonth =
+    CALCULATETABLE (
+        ROW (
+            "scope", "2025-06",
+            "baskets", [Baskets],
+            "units_sold", [Units Sold],
+            "net_sales", ROUND ( [Net Sales], 2 ),
+            "gross_margin_pct", ROUND ( [Gross Margin %] * 100, 2 ),
+            "return_rate_pct", ROUND ( [Return Rate %] * 100, 2 ),
+            "avg_basket_value", ROUND ( [Avg Basket Value], 2 ),
+            "return_margin_lost", ROUND ( [Margin Lost to Returns], 2 )
+        ),
+        DimDate[year_month] = "2025-06"
+    )
+RETURN
+    UNION ( Overall, TestMonth )
