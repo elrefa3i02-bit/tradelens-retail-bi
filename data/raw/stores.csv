@@ -1,0 +1,9 @@
+store_id,store_name,city,region,store_format,open_date
+ST01,Nasr City Mall,Cairo,Greater Cairo,Mall,2019-03-01
+ST02,Maadi High Street,Cairo,Greater Cairo,High Street,2020-06-15
+ST03,Dokki High Street,Giza,Greater Cairo,High Street,2021-01-10
+ST04,Smouha Mall,Alexandria,North Coast,Mall,2019-09-20
+ST05,Alexandria Downtown,Alexandria,North Coast,High Street,2022-02-01
+ST06,Mansoura Center,Mansoura,Delta,High Street,2021-07-05
+ST07,Tanta Outlet,Tanta,Delta,Outlet,2023-04-12
+ST08,Online Store,Online,National,Online,2020-01-01

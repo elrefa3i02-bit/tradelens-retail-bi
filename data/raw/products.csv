@@ -1,0 +1,49 @@
+product_id,product_name,category,unit_cost,list_price
+P001,Wireless Earbuds,Electronics,1186.50,1494.99
+P002,Smart Watch,Electronics,996.72,1329.99
+P003,Bluetooth Speaker,Electronics,288.50,349.99
+P004,Power Bank,Electronics,1123.82,1519.99
+P005,Phone Charger,Electronics,862.58,1169.99
+P006,Tablet 10in,Electronics,1588.34,1924.99
+P007,Gaming Mouse,Electronics,409.48,554.99
+P008,USB-C Hub,Electronics,316.28,404.99
+P009,Denim Jeans,Fashion,323.48,729.99
+P010,Cotton T-Shirt,fashion ,127.30,269.99
+P011,Winter Jacket,Fashion,428.60,884.99
+P012,Running Sneakers,Fashion,299.61,619.99
+P013,Leather Belt,Fashion,190.68,394.99
+P014,Summer Dress,Fashion,270.59,584.99
+P015,Hoodie,Fashion,124.83,279.99
+P016,Formal Shirt,Fashion,68.97,144.99
+P017,Towel Set,Home,238.16,439.99
+P018,Cookware Pan,Home,405.07,739.99
+P019,Bed Sheet Set, HOME,142.65,249.99
+P020,Table Lamp,Home,262.78,459.99
+P021,Water Bottle,Home,155.74,284.99
+P022,Storage Box,Home,333.74,609.99
+P023,Wall Clock,Home,303.32,534.99
+P024,Cushion Cover,Home,252.09,449.99
+P025,Face Cream,Beauty,123.71,239.99
+P026,Shampoo 400ml,Beauty,171.72,329.99
+P027,Perfume 50ml,Beauty,77.90,154.99
+P028,Lip Balm,Beauty,117.51,244.99
+P029,Hair Dryer,Beauty,66.13,134.99
+P030,Body Lotion,Beauty,83.07,164.99
+P031,Sunscreen,Beauty,128.93,264.99
+P032,Nail Kit,Beauty,68.62,134.99
+P033,Coffee Pack,Grocery,27.49,34.99
+P034,Olive Oil 1L,Grocery,85.24,104.99
+P035,Basmati Rice 5kg,Grocery,92.42,114.99
+P036,Green Tea,Grocery,68.01,84.99
+P037,Dark Chocolate,Grocery,51.01,64.99
+P038,Honey Jar,Grocery,36.37,44.99
+P039,Mixed Nuts,Grocery,64.56,79.99
+P040,Pasta Pack,Grocery,77.17,99.99
+P041,Yoga Mat,Sports,163.77,294.99
+P042,Dumbbell Pair,Sports,315.93,539.99
+P043,Football,Sports,484.34,859.99
+P044,Tennis Racket,Sports,58.57,99.99
+P045,Cycling Helmet,Sports  ,158.20,284.99
+P046,Gym Bag,Sports,157.03,264.99
+P047,Resistance Bands,Sports,467.49,829.99
+P048,Water Flask,Sports,557.47,1004.99
