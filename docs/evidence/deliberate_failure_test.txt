@@ -1,0 +1,36 @@
+﻿DELIBERATE FAILURE TEST  run at 2026-12-08 19:03
+Rule broken on purpose: checks/quality_checks.py  MAX_DISCOUNT_PCT = 0.30 -> 0.20 (promotion cap tightened below real data)
+
+--- BEFORE (rule broken) ---
+PASS  Q01  fact row count equals staging.sales_lines  expected=4528  actual=4528
+PASS  Q02  sale_line_id unique in fact  expected=0  actual=0
+PASS  Q03  no missing values in key and measure columns  expected=0  actual=0
+PASS  Q04  orphan keys fact -> dim_date / dim_store / dim_product  expected=0  actual=0
+PASS  Q05  allowed values: category and store_format  expected=0  actual=0
+PASS  Q06  returned_qty between 0 and quantity sold  expected=0  actual=0
+FAIL  Q07  discount_pct between 0 and promotion cap 0.20  expected=0  actual=399
+PASS  Q08  net_sales_amount not negative on any line  expected=0  actual=0
+PASS  Q09  each basket (transaction_id) has one store and one date  expected=0  actual=0
+PASS  Q10  all 12 months of 2025 have sales  expected=12  actual=12
+PASS  Q11  KPI recalculation: net sales pandas vs SQL (abs diff <= 0.01)  expected=3499301.95  actual=3499301.95
+PASS  Q12  KPI recalculation: gross margin % pandas vs SQL (abs diff <= 0.01 pp)  expected=34.64  actual=34.64
+11 of 12 checks passed. Report: output/data_quality_report.csv
+ERROR: quality gate FAILED on Q07. Stop: do not refresh Power BI until fixed.
+exit code: 1
+
+--- AFTER (rule restored to 0.30) ---
+PASS  Q01  fact row count equals staging.sales_lines  expected=4528  actual=4528
+PASS  Q02  sale_line_id unique in fact  expected=0  actual=0
+PASS  Q03  no missing values in key and measure columns  expected=0  actual=0
+PASS  Q04  orphan keys fact -> dim_date / dim_store / dim_product  expected=0  actual=0
+PASS  Q05  allowed values: category and store_format  expected=0  actual=0
+PASS  Q06  returned_qty between 0 and quantity sold  expected=0  actual=0
+PASS  Q07  discount_pct between 0 and promotion cap 0.30  expected=0  actual=0
+PASS  Q08  net_sales_amount not negative on any line  expected=0  actual=0
+PASS  Q09  each basket (transaction_id) has one store and one date  expected=0  actual=0
+PASS  Q10  all 12 months of 2025 have sales  expected=12  actual=12
+PASS  Q11  KPI recalculation: net sales pandas vs SQL (abs diff <= 0.01)  expected=3499301.95  actual=3499301.95
+PASS  Q12  KPI recalculation: gross margin % pandas vs SQL (abs diff <= 0.01 pp)  expected=34.64  actual=34.64
+12 of 12 checks passed. Report: output/data_quality_report.csv
+Quality gate passed (exit code 0).
+exit code: 0
